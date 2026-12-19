@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Panorama from './Panorama.astro';
+import Career from './Career.astro';
+import Contact from './Contact.astro';
+import potret from '../assets/hilda-potret.webp';
+import vietnam from '../assets/hilda-vietnam.jpg';
+import sketsa from '../assets/hilda-sketsa.webp';
+import { writing, talks } from '../data/content';
+import { links, routes, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  id: {
+    title: 'Hilda Sabri | Jurnalis pariwisata dan pegiat wisata halal',
+    desc: 'Profil Hilda Sabri, jurnalis pariwisata, pendiri Bisnis Wisata, dan penggagas Healing & Traveling, perjalanan 7 hari untuk mualaf di Jakarta dan Bandung.',
+    h1: 'Hilda Sabri menulis tentang perjalanan, dan mengajak orang menempuhnya.',
+    lead: 'Jurnalis senior yang telah mengunjungi lima benua dan seluruh Indonesia. Pendiri portal Bisnis Wisata, pegiat wisata halal, dan penggagas Healing & Traveling.',
+    cta: 'Lihat Healing & Traveling', cta2: 'Undang Hilda', alt: 'Potret Hilda Sabri berkerudung merah muda dan berkacamata',
+    pan: 'Ilustrasi Masjid Istiqlal di Jakarta, kereta cepat Whoosh, dan pegunungan Bandung',
+    jh: 'Tujuh hari untuk mualaf, di tengah komunitas Muslim Indonesia',
+    jp: 'Perjalanan kecil dan pribadi di Jakarta dan Bandung. Tinggal di homestay, belajar bersama pelatih, dan mengenal keseharian Muslim Indonesia.',
+    facts: [['Lama', '7 hari, 6 malam'], ['Peserta', 'Paling banyak 4 orang per bulan'], ['Biaya', 'US$1.600 per orang']], jcta: 'Pelajari perjalanannya',
+    ah: 'Puluhan tahun di ruang redaksi, lalu membangun redaksi sendiri', 
+    ap: ['Hilda memulai sebagai magang di majalah Hai pada 1979. Setelah 28 tahun di harian Bisnis Indonesia, ia tidak berhenti menulis. Pada 2013 ia mendirikan Bisnis Wisata, portal berita yang sampai kini ia pimpin sendiri.', 'Beberapa tahun terakhir ia menekuni wisata halal: menulis, berbicara di berbagai kota dan negara, serta memimpin Forum Dialog Pariwisata Halal.'],
+    acta: 'Baca kisah lengkapnya', cap: 'Hilda (kiri) di pantai Vietnam, dari sampul ExPlore! edisi 71.', valt: 'Hilda Sabri dan seorang teman merentangkan tangan di pantai berpasir dengan bukit hijau',
+    q: 'Jika halal dijalankan sebagai karakter, maka ia membangun peradaban.', qs: 'Dari kolom “Halal = Integritas Moral”, Februari 2026', sk: 'Sketsa Hilda, 2015', salt: 'Sketsa pensil wajah Hilda Sabri dari samping',
+    wh: 'Pilihan dari Hilda’s Note', wp: 'Kolom pribadinya terbit di Bisnis Wisata.', wall: 'Semua tulisan di Bisnis Wisata',
+    ih: 'Undang Hilda berbicara tentang wisata halal', ip: 'Untuk hotel, kampus, komunitas, dinas pariwisata, dan pelaku usaha yang ingin memahami wisatawan Muslim.', il: 'Pernah berbagi di', icta: 'Kirim undangan', imore: 'Bentuk kerja sama lainnya',
+  },
+  en: {
+    title: 'Hilda Sabri | Tourism journalist and halal tourism advocate',
+    desc: 'Hilda Sabri is an Indonesian tourism journalist, founder of Bisnis Wisata, and creator of Healing & Traveling, a 7-day journey for new Muslims in Jakarta and Bandung.',
+    h1: 'Hilda Sabri writes about journeys, and invites people to take them.',
+    lead: 'A senior journalist who has visited five continents and the whole of Indonesia. Founder of the news portal Bisnis Wisata, halal tourism advocate, and creator of Healing & Traveling.',
+    cta: 'See Healing & Traveling', cta2: 'Invite Hilda', alt: 'Portrait of Hilda Sabri in a pink headscarf and glasses',
+    pan: 'Illustration of Istiqlal Mosque in Jakarta, the Whoosh high-speed train and the mountains of Bandung',
+    jh: 'Seven days for new Muslims, within Indonesia’s Muslim community',
+    jp: 'A small, personal journey through Jakarta and Bandung. Stay in a homestay, learn with coaches, and get to know everyday Muslim life in Indonesia.',
+    facts: [['Length', '7 days, 6 nights'], ['Group', 'No more than 4 people a month'], ['Price', 'US$1,600 per person']], jcta: 'Explore the journey',
+    ah: 'Decades in newsrooms, then a newsroom of her own',
+    ap: ['Hilda started as an intern at Hai magazine in 1979. After 28 years at the daily Bisnis Indonesia, she kept writing. In 2013 she founded Bisnis Wisata, the tourism news portal she still leads today.', 'In recent years she has focused on halal tourism: writing about it, speaking in cities at home and abroad, and chairing the Halal Tourism Dialogue Forum.'],
+    acta: 'Read her full story', cap: 'Hilda (left) on a beach in Vietnam, from the cover of ExPlore! issue 71.', valt: 'Hilda Sabri and a friend with arms outstretched on a sandy beach below green hills',
+    q: 'When halal is practised as character, it builds a civilisation.', qs: 'Translated from her column “Halal = Integritas Moral”, February 2026', sk: 'Sketch of Hilda, 2015', salt: 'Pencil sketch of Hilda Sabri’s face in profile',
+    wh: 'Selected from Hilda’s Note', wp: 'Her personal column appears in Bisnis Wisata, in Indonesian.', wall: 'All columns on Bisnis Wisata',
+    ih: 'Invite Hilda to speak about halal tourism', ip: 'For hotels, universities, communities, tourism offices and businesses that want to understand Muslim travellers.', il: 'She has spoken in', icta: 'Send an invitation', imore: 'Other ways to work together',
+  },
+}[lang];
+---
+<Base lang={lang} page="home" title={c.title} description={c.desc}>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <div class="actions"><a class="btn" href={routes.journey[lang]}>{c.cta}</a><a class="btn line" href={routes.invite[lang]}>{c.cta2}</a></div>
+    </div>
+    <div class="hero-face"><Image src={potret} alt={c.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 46vw" loading="eager" fetchpriority="high" /></div>
+  </section>
+
+  <section class="journey">
+    <Panorama label={c.pan} />
+    <div class="green"><div class="wrap journey-grid">
+      <div><p class="product">Healing &amp; Traveling</p><h2>{c.jh}</h2></div>
+      <div>
+        <p class="lead">{c.jp}</p>
+        <dl class="facts">{c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <a class="btn rose" href={routes.journey[lang]}>{c.jcta}</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="wrap about">
+    <figure><Image src={vietnam} alt={c.valt} widths={[400, 711]} sizes="(max-width: 860px) 100vw, 480px" /><figcaption>{c.cap}</figcaption></figure>
+    <div><h2>{c.ah}</h2>{c.ap.map((p) => <p>{p}</p>)}<a class="more" href={routes.about[lang]}>{c.acta}</a></div>
+  </section>
+  <div class="wrap"><Career lang={lang} /></div>
+
+  <section class="quote"><div class="wrap quote-grid">
+    <figure><Image src={sketsa} alt={c.salt} widths={[400, 800]} sizes="(max-width: 860px) 70vw, 440px" /></figure>
+    <blockquote><p>{c.q}</p><footer><a href="https://bisniswisata.co.id/halal-integritas-moral/" rel="noopener">{c.qs}</a><span>{c.sk}</span></footer></blockquote>
+  </div></section>
+
+  <section class="wrap writing">
+    <div><h2>{c.wh}</h2><p>{c.wp}</p><a class="more" href={links.notes} rel="noopener">{c.wall} ↗</a></div>
+    <ul>{writing.map((w) => <li><a href={w.url} rel="noopener"><span class="w-title" lang="id">{w.title}</span>{lang === 'en' && <span class="gloss">{w.gloss}</span>}<span class="date">{w.date[lang]}</span></a></li>)}</ul>
+  </section>
+
+  <section class="invite"><div class="wrap invite-grid">
+    <div><h2>{c.ih}</h2><p class="lead">{c.ip}</p><Contact lang={lang} kind="invite" label={c.icta} /><a class="more" href={routes.invite[lang]}>{c.imore}</a></div>
+    <div><h3>{c.il}</h3><ul class="talks">{talks.map((t) => <li><span>{t.year}</span>{t.text[lang]}</li>)}</ul></div>
+  </div></section>
+</Base>

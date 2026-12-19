@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Career from './Career.astro';
+import bjm from '../assets/hilda-banjarmasin.jpg';
+import potret from '../assets/hilda-potret.webp';
+import { roles } from '../data/content';
+import { links, routes, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  id: {
+    title: 'Tentang Hilda Sabri', desc: 'Perjalanan Hilda Sabri dari magang di majalah Hai pada 1979, 28 tahun di Bisnis Indonesia, sampai mendirikan portal Bisnis Wisata.',
+    h1: 'Pensiun dari kantor, tidak dari jurnalisme', alt: 'Potret Hilda Sabri',
+    p: [
+      'Hilda Ansariah Sabri, yang juga dikenal sebagai Hilda Sabri Sulistyo, masuk ke dunia media pada 1979 sebagai magang di majalah Hai. Ia kemudian menjadi reporter di Spionase dan Dewi, lalu bergabung dengan harian Bisnis Indonesia pada 1985 dan bertahan di sana selama 28 tahun.',
+      'Pariwisata menjadi bidangnya. Ia mengikuti ASEAN Tourism Forum tahunan sejak 1991 sampai 2012, hadir di konferensi PATA di berbagai kota, dan mengikuti konferensi pariwisata dunia di Nice pada 1998. Bersama rekan-rekan wartawan dan pelaku industri, ia ikut mendirikan Forum Dialog Pariwisata.',
+      'Pada Juni 2013 ia mendirikan Bisnis Wisata. Portal berita ini, bersama majalah digital ExPlore!, menjadi tempatnya terus bekerja, menulis, dan menyuarakan gagasan. Ia memegang sertifikat Wartawan Utama dari Dewan Pers.',
+      'Kini perhatiannya banyak tertuju pada wisata halal. Ia rutin menghadiri pameran seperti MIHAS di Malaysia, memberi pelatihan di dalam dan luar negeri, dan memimpin Forum Dialog Pariwisata Halal. Healing & Traveling membawa perhatian itu ke sebuah perjalanan nyata.',
+    ],
+    jc: 'Lihat Healing & Traveling', ch: 'Karier', rh: 'Peran, buku, dan pendidikan',
+    cap: 'Hilda (duduk, tengah) dalam acara tentang peluang pariwisata halal Kalimantan Selatan, Agustus 2024.', balt: 'Hilda Sabri duduk bersama dua perempuan di tepi sungai, di samping spanduk acara pariwisata halal',
+    ph: 'Berita hariannya ada di Bisnis Wisata', pp: 'Kunjungi portalnya untuk berita pariwisata terbaru, atau baca majalah digital ExPlore!', p1: 'Buka bisniswisata.co.id', p2: 'Baca ExPlore!',
+  },
+  en: {
+    title: 'About Hilda Sabri', desc: 'Hilda Sabri’s path from intern at Hai magazine in 1979, through 28 years at Bisnis Indonesia, to founding the tourism portal Bisnis Wisata.',
+    h1: 'Retired from the office, not from journalism', alt: 'Portrait of Hilda Sabri',
+    p: [
+      'Hilda Ansariah Sabri, also known as Hilda Sabri Sulistyo, entered the media in 1979 as an intern at Hai magazine. She went on to report for Spionase and Dewi, then joined the business daily Bisnis Indonesia in 1985 and stayed for 28 years.',
+      'Tourism became her field. She attended the annual ASEAN Tourism Forum from 1991 to 2012, followed PATA conferences from city to city, and was at the world tourism conference in Nice in 1998. With fellow journalists and industry leaders, she co-founded the Tourism Dialogue Forum.',
+      'In June 2013 she founded Bisnis Wisata. The news portal and its e-magazine, ExPlore!, are where she keeps working, writing and speaking her mind. She holds the Senior Journalist certification from the Indonesian Press Council.',
+      'Today much of her attention goes to halal tourism. She regularly attends trade shows such as MIHAS in Malaysia, gives training at home and abroad, and chairs the Halal Tourism Dialogue Forum. Healing & Traveling turns that interest into a real journey.',
+    ],
+    jc: 'See Healing & Traveling', ch: 'Career', rh: 'Roles, books and education',
+    cap: 'Hilda (seated, centre) at an event on halal tourism opportunities in South Kalimantan, August 2024.', balt: 'Hilda Sabri seated with two women by a river, next to a halal tourism event banner',
+    ph: 'Her daily reporting lives at Bisnis Wisata', pp: 'Visit the portal for the latest tourism news in Indonesian, or read the ExPlore! e-magazine.', p1: 'Open bisniswisata.co.id', p2: 'Read ExPlore!',
+  },
+}[lang];
+---
+<Base lang={lang} page="about" title={c.title} description={c.desc}>
+  <section class="wrap bio">
+    <h1>{c.h1}</h1>
+    <div class="bio-face"><Image src={potret} alt={c.alt} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 420px" loading="eager" /></div>
+    <div class="prose">{c.p.map((p) => <p>{p}</p>)}<a class="more" href={routes.journey[lang]}>{c.jc}</a></div>
+  </section>
+  <section class="wrap pad"><h2>{c.ch}</h2><Career lang={lang} /></section>
+  <section class="wrap roles">
+    <div class="roles-side"><h2>{c.rh}</h2><figure><Image src={bjm} alt={c.balt} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 440px" /><figcaption>{c.cap}</figcaption></figure></div>
+    <div>{roles.map((g) => <div class="role-group"><h3>{g.group[lang]}</h3><dl>{g.items.map((i) => <div><dt>{i.years[lang]}</dt><dd>{i.text[lang]}</dd></div>)}</dl></div>)}</div>
+  </section>
+  <section class="portal"><div class="wrap portal-grid"><div><h2>{c.ph}</h2><p>{c.pp}</p></div><div class="actions"><a class="btn" href={links.portal} rel="noopener">{c.p1}</a><a class="btn line" href={links.magazine} rel="noopener">{c.p2}</a></div></div></section>
+</Base>

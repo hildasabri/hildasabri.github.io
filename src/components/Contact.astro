@@ -1,0 +1,11 @@
+---
+import { contact, journeyMail, inviteMail, type Lang } from '../data/site';
+interface Props { lang: Lang; kind: 'journey' | 'invite'; label: string }
+const { lang, kind, label } = Astro.props;
+const href = (kind === 'journey' ? journeyMail : inviteMail)[lang];
+---
+<div class="contact">
+  <a class="btn" href={href}>{label}</a>
+  {contact.whatsapp && <a class="btn line" href={`https://wa.me/${contact.whatsapp}`} rel="noopener">WhatsApp</a>}
+  <p>{lang === 'id' ? 'atau tulis ke' : 'or write to'} <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+</div>

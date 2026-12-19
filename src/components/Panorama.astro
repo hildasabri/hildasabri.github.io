@@ -1,0 +1,52 @@
+---
+/* Perjalanan Healing & Traveling dalam satu gambar: Istiqlal di Jakarta, Whoosh, lalu pegunungan Bandung. */
+interface Props { label: string }
+const { label } = Astro.props;
+const towers = [[40,250,54],[104,206,40],[152,276,62],[560,232,44],[612,262,58],[680,190,38],[726,244,64],[800,284,50]];
+const cols = Array.from({ length: 15 }, (_, i) => 232 + i * 19);
+const trees = [[12,24],[58,18],[196,20],[520,26],[560,18],[640,22],[905,20],[948,28],[1310,24],[1360,18],[1532,26],[1580,20]];
+const piers = Array.from({ length: 13 }, (_, i) => 700 + i * 76);
+---
+<svg class="panorama" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label={label}>
+  <circle cx="900" cy="210" r="92" fill="var(--pan-sun)" />
+  <g fill="var(--pan-far)">
+    {towers.map(([x, y, w]) => <rect x={x} y={y} width={w} height={420 - y} />)}
+    <path d="M860 420 L1010 300 L1090 340 L1200 236 L1236 216 L1392 216 L1424 240 L1520 318 L1600 286 V420Z" />
+  </g>
+  <path d="M1010 420 L1150 330 L1240 366 L1390 296 L1500 352 L1600 326 V420Z" fill="var(--pan-mid)" />
+  <!-- Masjid Istiqlal -->
+  <g fill="var(--pan-near)">
+    <path d="M276 300 a94 94 0 0 1 188 0Z" />
+    <rect x="366" y="184" width="8" height="26" /><circle cx="370" cy="180" r="6" />
+    <rect x="262" y="298" width="216" height="14" />
+    <rect x="216" y="312" width="308" height="12" />
+    <rect x="216" y="324" width="308" height="84" />
+  </g>
+  <g fill="var(--pan-far)">{cols.map((x) => <rect x={x} y="334" width="9" height="66" rx="4.5" />)}</g>
+  <g fill="var(--pan-near)">
+    <rect x="160" y="130" width="26" height="290" />
+    <rect x="152" y="176" width="42" height="7" /><rect x="152" y="226" width="42" height="7" /><rect x="152" y="276" width="42" height="7" />
+    <rect x="166" y="92" width="14" height="38" /><path d="M169 92 L173 34 L177 92Z" />
+  </g>
+  <!-- Whoosh -->
+  <g fill="var(--pan-near)">
+    <rect x="640" y="372" width="960" height="9" />
+    {piers.map((x) => <path d={`M${x - 9} 381 h18 l-4 8 v40 h-10 v-40Z`} />)}
+  </g>
+  <g class="train">
+    <path d="M720 371 V349 q0-7 7-7 H1010 q34 2 60 24 q4 5-4 5Z" fill="var(--pan-train)" />
+    <path d="M720 360 H1058 q8 6 12 8 q2 3-4 3 H720Z" fill="var(--pan-stripe)" />
+    <g fill="var(--pan-near)">{Array.from({ length: 18 }, (_, i) => <rect x={732 + i * 15.5} y="348" width="10" height="6" rx="1.5" />)}<path d="M1016 348 h8 q12 3 20 9 h-28Z" /></g>
+  </g>
+  <g fill="var(--pan-ground)">
+    <path d="M-10 412 Q200 398 420 410 T860 414 T1260 410 T1610 406 V450 H-10Z" />
+    {trees.map(([x, r]) => <circle cx={x} cy={410 - r * 0.5} r={r} />)}
+  </g>
+</svg>
+<style>
+  .panorama { display: block; width: 100%; height: clamp(190px, 27vw, 440px); margin-bottom: -2px; }
+  @media (max-width: 860px) { .panorama { width: max(calc(100% + 66px), 800px); height: 220px; margin-left: -66px; } }
+  .train { animation: arrive 2.4s cubic-bezier(.16, .84, .3, 1) both; }
+  @keyframes arrive { from { transform: translateX(-70px); } }
+  @media (prefers-reduced-motion: reduce) { .train { animation: none; } }
+</style>

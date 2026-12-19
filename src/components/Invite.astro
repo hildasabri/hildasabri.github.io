@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Contact from './Contact.astro';
+import sketsa from '../assets/hilda-sketsa.webp';
+import { talks } from '../data/content';
+import { contact, links, routes, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  id: {
+    title: 'Kerja sama dengan Hilda Sabri', desc: 'Undang Hilda Sabri sebagai narasumber wisata halal, penulis buku dan profil, atau juri dan penilai program pariwisata.',
+    h1: 'Bekerja sama dengan Hilda', lead: 'Ceritakan acara, buku, atau program Anda. Email Anda langsung sampai kepada Hilda.', cta: 'Kirim email', li: 'Terhubung di LinkedIn',
+    ways: [
+      ['Narasumber dan pelatihan wisata halal', 'Untuk hotel, kampus, komunitas, dan dinas pariwisata: memahami kebutuhan wisatawan Muslim, serta membedakan wisata halal dan layanan ramah Muslim.'],
+      ['Penulisan buku dan profil', 'Biografi tokoh dan cerita lembaga, dikerjakan dengan wawancara dan riset seorang wartawan. Hilda adalah penulis Sapta Nirwandar, Birokrat Wirausaha.'],
+      ['Juri dan penilai', 'Untuk lomba desa wisata, penulisan, dan program pariwisata. Hilda menjadi juri nasional Lomba Desa Wisata selama satu dekade.'],
+    ],
+    th: 'Tempat Hilda pernah berbagi', jh: 'Mencari perjalanan untuk mualaf?', jl: 'Lihat Healing & Traveling', mh: 'Ingin beriklan atau mengirim berita?', ml: 'Hubungi redaksi Bisnis Wisata', alt: 'Sketsa pensil Hilda Sabri',
+  },
+  en: {
+    title: 'Work with Hilda Sabri', desc: 'Invite Hilda Sabri as a halal tourism speaker, book and profile writer, or judge for tourism programmes.',
+    h1: 'Work with Hilda', lead: 'Tell her about your event, book or programme. Your email goes straight to Hilda.', cta: 'Send an email', li: 'Connect on LinkedIn',
+    ways: [
+      ['Halal tourism talks and training', 'For hotels, universities, communities and tourism offices: what Muslim travellers need, and how halal tourism differs from Muslim-friendly service.'],
+      ['Books and profiles', 'Biographies and institutional stories, built on a journalist’s interviews and research. Hilda is the author of Sapta Nirwandar, Birokrat Wirausaha.'],
+      ['Judging and assessment', 'For tourism village contests, writing awards and tourism programmes. Hilda was a national Tourism Village judge for a decade.'],
+    ],
+    th: 'Where Hilda has spoken', jh: 'Looking for a journey for new Muslims?', jl: 'See Healing & Traveling', mh: 'Want to advertise or send news?', ml: 'Go to Bisnis Wisata', alt: 'Pencil sketch of Hilda Sabri',
+  },
+}[lang];
+---
+<Base lang={lang} page="invite" title={c.title} description={c.desc}>
+  <section class="w-hero"><div class="wrap w-hero-grid">
+    <div><h1>{c.h1}</h1><p class="lead">{c.lead}</p><Contact lang={lang} kind="invite" label={c.cta} /><a class="more" href={contact.linkedin} rel="noopener">{c.li} ↗</a></div>
+    <Image src={sketsa} alt={c.alt} widths={[400, 800]} sizes="(max-width: 860px) 60vw, 420px" loading="eager" />
+  </div></section>
+  <section class="wrap ways">{c.ways.map(([h, p]) => <div><h2>{h}</h2><p>{p}</p></div>)}</section>
+  <section class="wrap spoken"><h2>{c.th}</h2><ul class="talks">{talks.map((t) => <li><span>{t.year}</span>{t.text[lang]}</li>)}</ul></section>
+  <section class="wrap also"><p>{c.jh} <a class="more" href={routes.journey[lang]}>{c.jl}</a></p><p>{c.mh} <a class="more" href={links.portal} rel="noopener">{c.ml} ↗</a></p></section>
+</Base>

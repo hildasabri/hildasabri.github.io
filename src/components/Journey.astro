@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import potret from '../assets/hilda-potret.webp';
+import Base from '../layouts/Base.astro';
+import Panorama from './Panorama.astro';
+import Contact from './Contact.astro';
+import { days, includes, places } from '../data/content';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  id: {
+    title: 'Healing & Traveling | Perjalanan 7 hari untuk mualaf', desc: 'Perjalanan 7 hari 6 malam untuk mualaf di Jakarta dan Bandung bersama Hilda Sabri. Paling banyak 4 peserta per bulan, US$1.600 per orang.',
+    sub: 'Perjalanan 7 hari yang mengubah hidup, untuk mualaf',
+    intro: ['Memeluk Islam adalah awal yang besar, dan sering kali dijalani sendirian. Healing & Traveling memberi ruang untuk memulihkan diri, belajar, dan bertemu orang-orang yang memahami.', 'Peserta tinggal di homestay yang nyaman, mendapat bimbingan rohani harian berdasarkan Al-Qur’an dan Hadis, serta belajar dari pelatih bersertifikat tentang manfaat salat bagi jiwa dan raga.'],
+    price: 'US$1.600', per: 'per orang, satu paket', facts: ['7 hari, 6 malam di Jakarta dan Bandung', 'Paling banyak 4 peserta per bulan', 'Dianjurkan tiba di Bandara Soekarno-Hatta pada Senin pagi'], cta: 'Tanyakan jadwal lewat email',
+    dh: 'Tujuh hari, satu langkah setiap hari', day: 'Hari', ih: 'Yang termasuk dalam paket', ph: 'Tempat dan kegiatan',
+    hh: 'Digagas oleh Hilda Sabri', hp: 'Hilda telah puluhan tahun meliput pariwisata dan kini memimpin Forum Dialog Pariwisata Halal. Email Anda langsung sampai kepadanya.', fh: 'Perjalanan Anda menuju Allah tidak pernah sendirian', fp: 'Ceritakan sedikit tentang diri Anda dan bulan yang Anda inginkan.', fcta: 'Tulis kepada Hilda',
+    pan: 'Ilustrasi Masjid Istiqlal di Jakarta, kereta cepat Whoosh, dan pegunungan Bandung',
+  },
+  en: {
+    title: 'Healing & Traveling | A 7-day journey for new Muslims', desc: 'A 7-day, 6-night journey for new Muslims in Jakarta and Bandung with Hilda Sabri. No more than 4 participants a month, US$1,600 per person.',
+    sub: 'A transformative 7-day journey for new Muslims',
+    intro: ['Embracing Islam is a great beginning, and one that many people go through alone. Healing & Traveling gives you room to heal, to learn, and to meet people who understand.', 'You stay in a comfortable homestay, receive daily spiritual guidance based on the Qur’an and Hadith, and learn from certified coaches about the benefits of prayer for mind and body.'],
+    price: 'US$1,600', per: 'per person, per package', facts: ['7 days, 6 nights in Jakarta and Bandung', 'No more than 4 participants a month', 'Plan to arrive at Soekarno-Hatta Airport on a Monday morning'], cta: 'Ask about dates by email',
+    dh: 'Seven days, one step each day', day: 'Day', ih: 'What the package includes', ph: 'Places and experiences',
+    hh: 'Created by Hilda Sabri', hp: 'Hilda has reported on tourism for decades and now chairs the Halal Tourism Dialogue Forum. Your email goes straight to her.', fh: 'Your journey to Allah is never alone', fp: 'Tell us a little about yourself and the month you have in mind.', fcta: 'Write to Hilda',
+    pan: 'Illustration of Istiqlal Mosque in Jakarta, the Whoosh high-speed train and the mountains of Bandung',
+  },
+}[lang];
+---
+<Base lang={lang} page="journey" title={c.title} description={c.desc}>
+  <section class="j-hero">
+    <div class="wrap j-title"><h1>Healing &amp; Traveling</h1><p>{c.sub}</p></div>
+    <Panorama label={c.pan} />
+  </section>
+  <div class="green"><section class="wrap j-intro">
+    <div><div class="prose">{c.intro.map((p) => <p>{p}</p>)}</div><div class="by"><Image src={potret} alt="" width={240} /><div><h2>{c.hh}</h2><p>{c.hp}</p></div></div></div>
+    <aside class="price"><p class="amount">{c.price}</p><p>{c.per}</p><ul>{c.facts.map((f) => <li>{f}</li>)}</ul><Contact lang={lang} kind="journey" label={c.cta} /></aside>
+  </section></div>
+  <section class="wrap days"><h2>{c.dh}</h2>
+    <ol>{days.map((d, i) => <li><span class="num">{c.day} {i + 1}</span><h3>{d.title[lang]}</h3><p>{d.text[lang]}</p></li>)}</ol>
+  </section>
+  <section class="wrap j-lists">
+    <div><h2>{c.ih}</h2><ul class="ticks">{includes.map((i) => <li>{i[lang]}</li>)}</ul></div>
+    <div><h2>{c.ph}</h2><dl class="places">{places.map((p) => <div><dt>{p.name[lang]}</dt><dd>{p.where[lang]}</dd></div>)}</dl></div>
+  </section>
+  <section class="j-close"><div class="wrap j-close-grid">
+    <div><h2>{c.fh}</h2><p class="lead">{c.fp}</p><Contact lang={lang} kind="journey" label={c.fcta} /></div>
+  </div></section>
+</Base>

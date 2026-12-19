@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/petrona/wght.css';
+import '@fontsource-variable/petrona/wght-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/global.css';
+import { contact, links, nav, routes, type Lang, type RouteKey } from '../data/site';
+interface Props { lang: Lang; page: RouteKey; title: string; description: string; noindex?: boolean }
+const { lang, page, title, description, noindex = false } = Astro.props;
+const other: Lang = lang === 'id' ? 'en' : 'id';
+const url = (l: Lang) => new URL(routes[page][l], Astro.site).href;
+const og = new URL('/og.png', Astro.site).href;
+const t = lang === 'id'
+  ? { skip: 'Langsung ke isi', menu: 'Menu', portal: 'Bisnis Wisata', switch: 'English', mag: 'Majalah ExPlore!', foot: 'Jurnalis pariwisata, penulis, dan pegiat wisata halal. Jakarta, Indonesia.', new: '(membuka situs lain)' }
+  : { skip: 'Skip to content', menu: 'Menu', portal: 'Bisnis Wisata', switch: 'Indonesia', mag: 'ExPlore! magazine', foot: 'Tourism journalist, author and halal tourism advocate. Jakarta, Indonesia.', new: '(opens another site)' };
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Hilda Sabri', alternateName: ['Hilda Ansariah Sabri', 'Hilda Sabri Sulistyo'],
+  jobTitle: lang === 'id' ? 'Jurnalis pariwisata' : 'Tourism journalist', url: Astro.site?.href, sameAs: [contact.linkedin, 'https://bisniswisata.co.id/author/hildasabri/'],
+  worksFor: { '@type': 'NewsMediaOrganization', name: 'Bisnis Wisata', url: links.portal },
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={url(lang)} />
+        <link rel="alternate" hreflang="id" href={url('id')} />
+        <link rel="alternate" hreflang="en" href={url('en')} />
+        <link rel="alternate" hreflang="x-default" href={url('en')} />
+        <meta property="og:url" content={url(lang)} />
+      </Fragment>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f4f6f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#isi">{t.skip}</a>
+    <header class="site-head">
+      <div class="wrap bar">
+        <a class="brand" href={routes.home[lang]}>Hilda Sabri</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{t.menu}</button>
+        <nav id="menu" aria-label={t.menu}>
+          {nav.map((n) => <a href={routes[n.key][lang]} aria-current={page === n.key ? 'page' : undefined}>{n.label[lang]}</a>)}
+          <a href={links.portal} rel="noopener">{t.portal}<span aria-hidden="true"> ↗</span><span class="sr"> {t.new}</span></a>
+          <a class="lang" href={routes[page][other]} lang={other} hreflang={other}>{t.switch}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="isi"><slot /></main>
+    <footer class="site-foot">
+      <div class="wrap foot-grid">
+        <div>
+          <p class="foot-name">Hilda Sabri</p>
+          <p>{t.foot}</p>
+        </div>
+        <ul>{nav.map((n) => <li><a href={routes[n.key][lang]}>{n.label[lang]}</a></li>)}</ul>
+        <ul>
+          <li><a href={links.portal} rel="noopener">bisniswisata.co.id <span aria-hidden="true">↗</span></a></li>
+          <li><a href={links.magazine} rel="noopener">{t.mag} <span aria-hidden="true">↗</span></a></li>
+          <li><a href={contact.linkedin} rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+      const head = document.querySelector('.site-head')!;
+      const set = (open: boolean) => { head.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+      btn.addEventListener('click', () => set(!head.classList.contains('open')));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); btn.focus(); } });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# Bahan sumber, termasuk CV dengan data pribadi. Jangan pernah diunggah.
+Reference/
+*.docx
+*.pdf
+
+node_modules/
+dist/
+.astro/
+.claude/
+.DS_Store
+.env*

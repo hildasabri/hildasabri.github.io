@@ -1,0 +1,24 @@
+---
+import { career } from '../data/content';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<ol class="career" style={`--cols:${career.map((c) => `${c.span}fr`).join(' ')}`}>
+  {career.map((c) => (
+    <li><span class="years">{c.years[lang]}</span><strong>{c.title}</strong><span class="what">{c.text[lang]}</span></li>
+  ))}
+</ol>
+<style>
+  .career { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--cols); }
+  li { position: relative; padding: 28px 32px 0 0; border-top: 6px solid var(--leaf); display: flex; flex-direction: column; min-width: 236px; }
+  li:nth-child(1) { border-color: var(--sage); }
+  li:nth-child(3) { border-color: var(--rose); padding-right: 0; }
+  .years { font-variant-numeric: tabular-nums; color: var(--muted); }
+  strong { font: 500 1.6rem/1.15 var(--display); margin: 6px 0 8px; }
+  .what { max-width: 34ch; }
+  @media (max-width: 860px) {
+    .career { grid-template-columns: 1fr; }
+    li { border-top: 0; border-left: 6px solid var(--leaf); padding: 4px 0 28px 22px; }
+  }
+</style>
